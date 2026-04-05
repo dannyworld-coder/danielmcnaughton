@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Recording & Tracking — Daniel McNaughton</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0a;
+      --surface: #111111;
+      --border: #1e1e1e;
+      --text-primary: #f0f0f0;
+      --text-secondary: #888888;
+      --text-muted: #555555;
+      --accent: #c8a97e;
+      --accent-dim: rgba(200, 169, 126, 0.08);
+    }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 48px 20px 80px;
+    }
+
+    .container { width: 100%; max-width: 520px; }
+
+    .back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-muted);
+      text-decoration: none;
+      margin-bottom: 40px;
+      transition: color 0.15s;
+    }
+    .back:hover { color: var(--text-secondary); }
+
+    .service-tag {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+      line-height: 1.2;
+    }
+    .lead {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--text-secondary);
+      margin-bottom: 44px;
+    }
+
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: var(--border);
+      margin-bottom: 40px;
+    }
+
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      margin-bottom: 48px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 40px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .step-num {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--accent-dim);
+      border: 1px solid rgba(200, 169, 126, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .step-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+      padding-top: 9px;
+    }
+    .step-body {
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--text-secondary);
+    }
+
+    .includes-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+    .includes-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 48px;
+    }
+    .include-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+    .include-item svg { color: var(--accent); flex-shrink: 0; }
+
+    .cta-block {
+      background: var(--accent-dim);
+      border: 1px solid rgba(200, 169, 126, 0.2);
+      border-radius: 14px;
+      padding: 28px 24px;
+      text-align: center;
+    }
+    .cta-block h2 {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+    .cta-block p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+    .cta-btn {
+      display: inline-block;
+      padding: 13px 28px;
+      background: var(--accent);
+      color: #0a0a0a;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: opacity 0.15s;
+    }
+    .cta-btn:hover { opacity: 0.88; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <a href="daniel-mcnaughton-links.html" class="back">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M19 12H5M12 19l-7-7 7-7"/>
+    </svg>
+    Back
+  </a>
+
+  <div class="service-tag">Service</div>
+  <h1>Recording &amp; Tracking</h1>
+  <p class="lead">
+    What gets captured in the room is the foundation everything else is built on. Performance, signal chain, room acoustics, mic placement — every decision at the tracking stage either opens up the mix or limits it. A great recording engineer knows the difference, and makes sure you never have to fix in the mix what should have been right at the source.
+  </p>
+
+  <div class="divider"></div>
+
+  <div class="steps">
+
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-content">
+        <div class="step-title">Pre-Session Planning</div>
+        <div class="step-body">Before anyone walks into the room, we talk through the record — instrumentation, arrangement, any specific sonic references, and what the session needs to achieve. This saves time on the day and makes sure the session is set up to capture exactly what you're after.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-content">
+        <div class="step-title">Room & Signal Chain Setup</div>
+        <div class="step-body">The session is set up with the source in mind — mic selection, positioning, gain structure, and monitoring chain are all dialled in before the first take. The goal is a clean, clear capture that translates well and gives the mix engineer as much flexibility as possible.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-content">
+        <div class="step-title">Tracking</div>
+        <div class="step-body">Whether it's a full band or a solo artist building a record one part at a time, I run the session focused on performance and feel — not just technical pass/fail. You get the takes, the confidence in the room, and the headspace to actually play. I handle the rest.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-content">
+        <div class="step-title">Comping & Editing</div>
+        <div class="step-body">After tracking, takes are comped into the best possible composite performance. Timing and tuning are addressed where needed — always with feel preserved. You don't want a sterile record; you want the best version of what was actually played.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">05</div>
+      <div class="step-content">
+        <div class="step-title">Session Handoff</div>
+        <div class="step-body">You receive a clean, organised session — labelled tracks, consolidated files, and everything ready to move straight into mixing, whether that's with me or another engineer. No loose ends, no untidy session files to untangle.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="includes-label">What's Included</div>
+  <div class="includes-grid">
+    <div class="include-item">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      Pre-session planning call
+    </div>
+    <div class="include-item">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      Full tracking day engineering
+    </div>
+    <div class="include-item">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      Signal chain optimisation
+    </div>
+    <div class="include-item">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      Comping & performance editing
+    </div>
+    <div class="include-item">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      Timing & tuning correction
+    </div>
+    <div class="include-item">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      Clean session handoff
+    </div>
+  </div>
+
+  <div class="cta-block">
+    <h2>Book a tracking session</h2>
+    <p>Tell me about the project — what you're recording, how many players, the genre, and your timeline. I'll come back with availability and what the session looks like.</p>
+    <a href="mailto:gloves@defwolf.com?subject=Recording%20Inquiry" class="cta-btn">Get in Touch</a>
+  </div>
+
+</div>
+</body>
+</html>

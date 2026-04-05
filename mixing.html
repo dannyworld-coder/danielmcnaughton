@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mixing — Daniel McNaughton</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0a;
+      --surface: #111111;
+      --border: #1e1e1e;
+      --text-primary: #f0f0f0;
+      --text-secondary: #888888;
+      --text-muted: #555555;
+      --accent: #c8a97e;
+      --accent-dim: rgba(200, 169, 126, 0.08);
+    }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 48px 20px 80px;
+    }
+
+    .container { width: 100%; max-width: 520px; }
+
+    .back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-muted);
+      text-decoration: none;
+      margin-bottom: 40px;
+      transition: color 0.15s;
+    }
+    .back:hover { color: var(--text-secondary); }
+
+    .service-tag {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+      line-height: 1.2;
+    }
+    .lead {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--text-secondary);
+      margin-bottom: 44px;
+    }
+
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: var(--border);
+      margin-bottom: 40px;
+    }
+
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      margin-bottom: 48px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 40px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .step-num {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--accent-dim);
+      border: 1px solid rgba(200, 169, 126, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .step-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+      padding-top: 9px;
+    }
+    .step-body {
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--text-secondary);
+    }
+
+    .includes-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+    .includes-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 48px;
+    }
+    .include-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+    .include-item svg { color: var(--accent); flex-shrink: 0; }
+
+    .cta-block {
+      background: var(--accent-dim);
+      border: 1px solid rgba(200, 169, 126, 0.2);
+      border-radius: 14px;
+      padding: 28px 24px;
+      text-align: center;
+    }
+    .cta-block h2 {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+    .cta-block p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+    .cta-btn {
+      display: inline-block;
+      padding: 13px 28px;
+      background: var(--accent);
+      color: #0a0a0a;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: opacity 0.15s;
+    }
+    .cta-btn:hover { opacity: 0.88; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <a href="daniel-mcnaughton-links.html" class="back">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M19 12H5M12 19l-7-7 7-7"/>
+    </svg>
+    Back
+  </a>
+
+  <div class="service-tag">Service</div>
+  <h1>Mixing</h1>
+  <p class="lead">
+    Your record is only as good as its mix. Every element — the way a vocal sits in a track, the weight of the low end, the sense of space and dimension — is decided here. This is where raw recordings become something that moves people and translates across every speaker, every format.
+  </p>
+
+  <div class="divider"></div>
+
+  <div class="steps">
+
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-content">
+        <div class="step-title">Send Your Stems</div>
+        <div class="step-body">You deliver your session files — stems or exported tracks — along with any reference tracks that capture the direction you're after. No template, no guesswork. The reference gives me a target; your stems tell me what we're working with.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-content">
+        <div class="step-title">Brief & Direction</div>
+        <div class="step-body">Before I touch a fader, we align on the vision — genre context, emotional intention, specific problem areas you've already identified in the rough, anything that matters to you about how this record should feel. This brief informs every decision in the mix.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-content">
+        <div class="step-title">The Mix</div>
+        <div class="step-body">I work through the full session — gain structure, tonal balance, dynamics, spatial placement, automation, and bus processing — until every element has its place and the record feels like a single cohesive thing. I check translation across multiple monitoring environments throughout.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-content">
+        <div class="step-title">Revision Round</div>
+        <div class="step-body">You receive the first mix and give notes. This is a collaborative process — if something isn't sitting right or the balance isn't what you heard in your head, we address it. Revisions are focused and purposeful, not open-ended.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">05</div>
+      <div class="step-content">
+        <div class="step-title">Delivery</div>
+        <div class="step-body">You receive your final mix files — full-resolution WAV for mastering, plus any additional stems or alternate versions agreed upon upfront. Delivered clean, labelled clearly, and ready for the next stage.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="includes-label">What's Included</div>
+  <div class="includes-grid">
+    <div class="include-item">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      Full mix session
+    </div>
+    <div class="include-item">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      Reference-matched direction
+    </div>
+    <div class="include-item">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      Revision round included
+    </div>
+    <div class="include-item">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      Multi-environment translation checks
+    </div>
+    <div class="include-item">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      Full-res WAV delivery
+    </div>
+    <div class="include-item">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      Master-ready output
+    </div>
+  </div>
+
+  <div class="cta-block">
+    <h2>Ready to mix your record?</h2>
+    <p>Send through a brief and your session details — turnaround, genre, references — and I'll come back to you with availability and rates.</p>
+    <a href="mailto:gloves@defwolf.com?subject=Mixing%20Inquiry" class="cta-btn">Get in Touch</a>
+  </div>
+
+</div>
+</body>
+</html>

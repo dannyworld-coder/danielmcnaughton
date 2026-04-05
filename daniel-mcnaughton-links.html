@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Daniel McNaughton — Mix & Recording Engineer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0a;
+      --surface: #111111;
+      --border: #1e1e1e;
+      --border-hover: #333333;
+      --text-primary: #f0f0f0;
+      --text-secondary: #888888;
+      --text-muted: #555555;
+      --accent: #c8a97e;
+      --accent-dim: rgba(200, 169, 126, 0.08);
+      --accent-glow: rgba(200, 169, 126, 0.15);
+    }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 48px 20px 80px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+
+    .avatar-wrap {
+      position: relative;
+      width: 88px;
+      height: 88px;
+      margin-bottom: 20px;
+    }
+    .avatar-wrap::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), transparent 60%);
+      opacity: 0.6;
+    }
+    .avatar {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      font-size: 32px;
+      letter-spacing: -1px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .name {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.4px;
+      color: var(--text-primary);
+      text-align: center;
+      margin-bottom: 6px;
+    }
+    .title {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-align: center;
+      letter-spacing: 0.3px;
+      margin-bottom: 4px;
+    }
+    .location {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+    .tag {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-dim);
+      border: 1px solid rgba(200, 169, 126, 0.2);
+      border-radius: 100px;
+      padding: 4px 12px;
+    }
+
+    .credential {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 36px;
+      letter-spacing: 0.2px;
+    }
+    .credential span {
+      color: var(--text-secondary);
+    }
+
+    .section-label {
+      width: 100%;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      padding-left: 2px;
+    }
+
+    .links-group {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .link-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--text-primary);
+      transition: border-color 0.18s ease, background 0.18s ease, transform 0.12s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .link-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, var(--accent-dim), transparent);
+      opacity: 0;
+      transition: opacity 0.18s ease;
+    }
+    .link-card:hover {
+      border-color: var(--border-hover);
+      background: #161616;
+      transform: translateY(-1px);
+    }
+    .link-card:hover::before { opacity: 1; }
+
+    .link-card.primary {
+      border-color: rgba(200, 169, 126, 0.3);
+      background: var(--accent-dim);
+    }
+    .link-card.primary:hover {
+      border-color: rgba(200, 169, 126, 0.5);
+      background: rgba(200, 169, 126, 0.12);
+    }
+
+    .link-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background: var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+    }
+    .link-card.primary .link-icon { background: rgba(200, 169, 126, 0.15); }
+    .link-icon svg { width: 18px; height: 18px; }
+
+    .link-text {
+      flex: 1;
+      position: relative;
+      z-index: 1;
+    }
+    .link-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .link-card.primary .link-label { color: var(--accent); }
+    .link-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1;
+    }
+
+    .link-arrow {
+      color: var(--text-muted);
+      position: relative;
+      z-index: 1;
+      transition: color 0.18s ease, transform 0.18s ease;
+    }
+    .link-card:hover .link-arrow {
+      color: var(--text-secondary);
+      transform: translateX(2px);
+    }
+
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: var(--border);
+      margin: 4px 0 28px;
+    }
+
+    .footer {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 8px;
+      letter-spacing: 0.2px;
+    }
+    .footer a { color: var(--text-muted); text-decoration: none; }
+    .footer a:hover { color: var(--text-secondary); }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <div class="avatar-wrap">
+      <div class="avatar">DM</div>
+    </div>
+
+    <h1 class="name">Daniel McNaughton</h1>
+    <p class="title">Mix &amp; Recording Engineer</p>
+    <p class="location">Sydney, Australia</p>
+
+    <div class="tags">
+      <span class="tag">Bands</span>
+      <span class="tag">Solo Artists</span>
+      <span class="tag">Multiple Genres</span>
+    </div>
+
+    <p class="credential">Trained under <span>ARIA Award-winning producers &amp; engineers</span></p>
+
+    <div class="links-group" style="margin-bottom: 28px;">
+      <a href="mailto:gloves@defwolf.com" class="link-card primary">
+        <div class="link-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color: #c8a97e;">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+        </div>
+        <div class="link-text">
+          <div class="link-label">Book a Session</div>
+          <div class="link-sub">Inquire about mixing, recording &amp; production</div>
+        </div>
+        <div class="link-arrow">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </a>
+    </div>
+
+    <div class="section-label">Work</div>
+    <div class="links-group">
+
+      <a href="#" class="link-card">
+        <div class="link-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color: #888;">
+            <path d="M9 18V5l12-2v13"/>
+            <circle cx="6" cy="18" r="3"/>
+            <circle cx="18" cy="16" r="3"/>
+          </svg>
+        </div>
+        <div class="link-text">
+          <div class="link-label">Credits &amp; Portfolio</div>
+          <div class="link-sub">Released works &amp; session credits</div>
+        </div>
+        <div class="link-arrow">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </a>
+
+      <a href="https://open.spotify.com/playlist/3qaDNwkaxbslYaZeZg8Mpn?si=Rshermyc" target="_blank" class="link-card">
+        <div class="link-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor" style="color: #1DB954;">
+            <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424a.622.622 0 0 1-.857.207c-2.348-1.435-5.304-1.76-8.785-.964a.622.622 0 1 1-.277-1.215c3.809-.87 7.077-.496 9.712 1.115a.623.623 0 0 1 .207.857zm1.223-2.722a.78.78 0 0 1-1.072.257c-2.687-1.652-6.785-2.131-9.965-1.166a.78.78 0 0 1-.973-.519.781.781 0 0 1 .52-.973c3.632-1.102 8.147-.568 11.234 1.329a.78.78 0 0 1 .256 1.072zm.105-2.835C14.692 8.95 9.375 8.775 6.297 9.71a.937.937 0 1 1-.543-1.794c3.532-1.072 9.404-.865 13.115 1.338a.937.937 0 0 1-.955 1.613z"/>
+          </svg>
+        </div>
+        <div class="link-text">
+          <div class="link-label">Listen on Spotify</div>
+          <div class="link-sub">Reference playlist — finished records</div>
+        </div>
+        <div class="link-arrow">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </a>
+
+    </div>
+
+    <div class="section-label">Services</div>
+    <div class="links-group">
+
+      <a href="mixing.html" class="link-card">
+        <div class="link-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color: #888;">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+          </svg>
+        </div>
+        <div class="link-text">
+          <div class="link-label">Mixing</div>
+          <div class="link-sub">Bands &amp; solo artists — stems to stereo</div>
+        </div>
+        <div class="link-arrow">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </a>
+
+      <a href="recording.html" class="link-card">
+        <div class="link-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color: #888;">
+            <path d="M12 2a3 3 0 0 1 3 3v7a3 3 0 0 1-6 0V5a3 3 0 0 1 3-3z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" y1="19" x2="12" y2="22"/>
+          </svg>
+        </div>
+        <div class="link-text">
+          <div class="link-label">Recording &amp; Tracking</div>
+          <div class="link-sub">Studio sessions — full tracking days</div>
+        </div>
+        <div class="link-arrow">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </a>
+
+    </div>
+
+    <div class="section-label">Follow</div>
+    <div class="links-group">
+      <a href="https://www.instagram.com/danielmcnaughton_/" target="_blank" class="link-card">
+        <div class="link-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color: #888;">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+          </svg>
+        </div>
+        <div class="link-text">
+          <div class="link-label">Instagram</div>
+          <div class="link-sub">@danielmcnaughton_</div>
+        </div>
+        <div class="link-arrow">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </a>
+    </div>
+
+    <div class="divider"></div>
+
+    <p class="footer">
+      Sydney, Australia &nbsp;·&nbsp; All inquiries: <a href="mailto:gloves@defwolf.com">gloves@defwolf.com</a>
+    </p>
+
+  </div>
+</body>
+</html>
